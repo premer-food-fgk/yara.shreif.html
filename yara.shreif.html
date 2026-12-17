@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome, Cinderella</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; min-height:100vh; background:radial-gradient(circle at top,#fff0f5,#f6c4d5) fixed; color:#8e1f55; font-family:'Playfair Display',serif; text-align:center; overflow-x:hidden; }
+  main { position:relative; z-index:1; max-width:600px; margin:auto; padding:24px 16px; }
+  .pill { display:table; margin:0 auto 12px; padding:6px 30px; border-radius:60px; background:rgba(255,255,255,.75); }
+  h1 { font:600 2.4rem 'Dancing Script',cursive; }
+  h2 { font:italic 700 4rem 'Playfair Display',serif; color:#b52d6c; }
+  .photo { display:block; width:56%; max-width:320px; aspect-ratio:4/5; object-fit:cover; margin:20px auto; border:4px solid #d9548c; border-radius:999px 999px 24px 24px; }
+  .love { font-size:1.6rem; font-weight:700; }
+  .name { font:600 1.5rem/1.5 'Dancing Script',cursive; }
+  .rose { position:absolute; z-index:-1; line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; filter:drop-shadow(0 4px 4px rgba(60,0,10,.3)); transform:rotate(var(--t)); animation:float 4s ease-in-out infinite alternate; }
+  @keyframes float { to { transform:translateY(-10px) rotate(var(--t)) scale(1.08); } }
+  @media (prefers-reduced-motion:reduce) { .rose { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="pill">Welcome, Cinderella</h1>
+  <h2 class="pill">Yara</h2>
+  <img class="photo" src="IMG-20261021-WA0026.jpg" alt="Yara">
+  <p class="pill love">I love you Yara ♥</p>
+  <div class="pill name">Mohamed Ayman</div>
+</main>
+
+<script>
+  // ورد وقلوب وحاجات حلوة على الجنبين
+  const main = document.querySelector('main');
+  const items = ['💐','💕','🌸','✨','🌹','💖','🎀','🌷','❤','🦋'];
+  const sizes = [62, 26, 46, 22, 56, 34, 40, 50, 24, 32];
+  for (let i = 0; i < 26; i++) {
+    const side = i % 2 ? 'right' : 'left';
+    const n = (i + Math.floor(i / 10) * 3) % items.length;
+    const top = 1 + Math.floor(i / 2) * 7.4 + (i % 2) * 3;
+    const edge = [1, 10, 4, 12, 2][i % 5];
+    main.insertAdjacentHTML('afterbegin',
+      `<span class="rose" style="${side}:${edge}%;top:${top}%;font-size:min(${sizes[n] / 4.6}vw, ${sizes[n] * 1.15}px);--t:${(i % 5) * 10 - 20}deg;animation-delay:-${i % 7}s">${items[n]}</span>`);
+  }
+</script>
+</body>
+</html>
